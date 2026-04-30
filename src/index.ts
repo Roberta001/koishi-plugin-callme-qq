@@ -21,6 +21,7 @@ export function apply(ctx: Context, config: Config) {
   // 提供设置昵称的指令
   if (config.commandName) {
     ctx.command(`${config.commandName} <name:text>`, '设置自己的称呼')
+      .example(`${config.commandName} 天才黑桃`)
       .alias('我叫')
       .userFields(['id', 'name'])
       .action(async ({ session }, name) => {
